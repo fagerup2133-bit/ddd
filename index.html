@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>FOR U HONEY - INTERACTIVE V2</title>
+    
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.4.4/dist/sweetalert2.all.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+    <style>
+        /* --- 1. Tampilan Layar Utama (Lock Screen) --- */
+        body {
+            margin: 0;
+            overflow: hidden; /* Penting untuk mengontrol tata letak slider */
+            font-family: Arial, sans-serif;
+            transition: background-color 0.5s ease;
+        }
+        .open {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+        .open.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .open .left {
+            background-color: #add8e6; /* Biru Muda */
+            flex-grow: 1;
+            height: 100%;
+        }
+        .open .right {
+            background-color: #fa8072; /* Merah Salmon */
+            flex-grow: 1;
+            height: 100%;
+        }
+        .open .content {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+        }
+        .open .lock {
+            width: 80px;
+            height: 80px;
+            background-color: #fceb0f; /* Kuning */
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 5px solid white;
+        }
+        .open .lock::after {
+            content: '🔒';
+            font-size: 30px;
+        }
+        .open .text p {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            font-weight: bold;
+        }
+
+        /* --- 2. Tampilan Slider (Content) --- */
+        #slider {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden; /* Kontainer luar */
+        }
+        #items {
+            display: flex;
+            height: 100%;
+            transition: transform 0.5s ease-out; /* Animasi perpindahan slide */
+            cursor: grab; /* Indikasi bisa digeser */
+        }
+        .slide {
+            flex: 0 0 100vw; /* Setiap slide mengambil 100% lebar viewport */
+            height: 100%;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: #fffaf0; /* Background Krem */
+        }
+        .slide img {
+            max-width: 90%;
+            max-height: 40vh;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        .slide p {
+            max-width: 80%;
+            font-size: 1.2em;
+            line-height: 1.5;
+            color: #333;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 10px;
+        }
+
+        /* --- 3. Tombol Navigasi --- */
+        .nav-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            padding: 10px 15px;
+            background-color: #ff69b4;
+            color: white;
+            border: none;
+            cursor: pointer;
+            z-index: 10;
+            font-weight: bold;
+            border-radius: 5px;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+        .nav-button:hover {
+            opacity: 1;
+        }
+        #prev { left: 10px; }
+        #next { right: 10px; }
+        .hidden-nav { display: none; }
+    </style>
+</head>
+<body>
+
+    <div id="lockScreen" class="open">
+        <div class="left"></div>
+        <div class="right"></div>
+        <div class="content" onclick="bukaGembokDanInisialisasi()">
+            <div class="lock"></div>
+            <div class="text">
+                <p>Press this</p> 
+            </div>
+        </div>
+    </div>
+
+    <div id="slider">
+        <div id="items">
+
+            <div class="slide">
+                <img src="Stiker 3.gif" />
+                <p>Hello darling, there are a few messages I want to share. Swipe to the next slide, sweetie!</p>
+            </div>
+            <div class="slide">
+                <img src="Stiker 1.gif" />
+                <p>Hiiiii, are you doing well, sweetie? Have you eaten?? If not, quickly get some food from your fridge ^^</p>
+            </div>
+            <div class="slide">
+                <img src="Stiker 8.gif" />
+                <p>I'm sorry for what I said earlier if it hurt you. I'm not angry or sulking. I can't stay mad like this for long, I want you to know that you are the woman I have chosen</p>
+            </div>
+            <div class="slide">
+                <img src="Stiker 47.gif" />
+                <p>Don't worry, I will always be here, waiting for you until we meet. I won't leave, or anything else. I will always love you, so don't be sad or gloomy anymore, okay?</p>
+            </div>
+            <div class="slide">
+                <img src="Stiker 30.gif" />
+                <p>Don't say "sorry" or anything, I asked you to tell me everything. So be happy again, okay? I don't want to make you or see you sad, don't say sorry, darling, or I will give you a kiss right on your lips so you won't be able to say it</p>
+            </div>
+            <div class="slide">
+                <img src="Stiker 42.gif" />
+                <p>Last but not least, I want you to know that no matter what you do, tell me, keep me informed, I will always support you and always be by your side, my dear. Don't worry about my feelings, I will try to understand and always let you know, okay??? Hehe, stay strong, lift your head, and smile. The world needs your smile, my angel. I LOVVEEEUUUUUU</p>
+            </div>
+            
+        </div>
+    </div>
+    
+    <button id="prev" class="nav-button hidden-nav">← Prev</button>
+    <button id="next" class="nav-button hidden-nav">→</button>
+
+    <audio id="musikPlayer" src="musik 1.mp3" preload="auto"></audio>
+
+    <script>
+        // --- LOGIKA SLIDER DAN SWIPE MURNI ---
+        const items = document.getElementById('items');
+        const prevButton = document.getElementById('prev');
+        const nextButton = document.getElementById('next');
+        const totalSlides = document.querySelectorAll('.slide').length;
+        let currentSlide = 0;
+        let isDragging = false;
+        let startPos = 0;
+        let currentTranslate = 0;
+        let prevTranslate = 0;
+        
+        // Fungsi untuk menggerakkan slider ke slide tertentu
+        function setSliderPosition() {
+            currentTranslate = currentSlide * -window.innerWidth;
+            items.style.transform = `translateX(${currentTranslate}px)`;
+            updateNavButtons();
+        }
+
+        // Memperbarui tombol Prev/Next
+        function updateNavButtons() {
+            prevButton.classList.toggle('hidden-nav', currentSlide === 0);
+            nextButton.classList.toggle('hidden-nav', currentSlide === totalSlides - 1);
+        }
+
+        // Navigasi Manual
+        prevButton.addEventListener('click', () => {
+            if (currentSlide > 0) {
+                currentSlide--;
+                setSliderPosition();
+            }
+        });
+
+        nextButton.addEventListener('click', () => {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                setSliderPosition();
+            }
+        });
+
+        // --- Logika Swipe (Mouse dan Touch) ---
+
+        // Fungsi mendapatkan posisi awal swipe
+        const getPositionX = event => event.type.includes('mouse') ? event.pageX : event.touches[0].clientX;
+
+        items.addEventListener('mousedown', startDrag);
+        items.addEventListener('touchstart', startDrag);
+
+        items.addEventListener('mouseup', endDrag);
+        items.addEventListener('touchend', endDrag);
+
+        items.addEventListener('mousemove', drag);
+        items.addEventListener('touchmove', drag);
+
+        function startDrag(event) {
+            isDragging = true;
+            startPos = getPositionX(event);
+            items.style.transition = 'none'; // Matikan animasi saat drag
+        }
+
+        function drag(event) {
+            if (!isDragging) return;
+            const currentPosition = getPositionX(event);
+            const move = currentPosition - startPos;
+            currentTranslate = prevTranslate + move;
+            items.style.transform = `translateX(${currentTranslate}px)`;
+        }
+
+        function endDrag() {
+            if (!isDragging) return;
+            isDragging = false;
+            items.style.transition = 'transform 0.5s ease-out'; 
+            
+            const movedBy = currentTranslate - prevTranslate;
+            const threshold = window.innerWidth / 4; // Ambang batas 25% lebar layar
+
+            if (movedBy < -threshold && currentSlide < totalSlides - 1) {
+                currentSlide++; // Geser ke Kanan (Slide berikutnya)
+            } else if (movedBy > threshold && currentSlide > 0) {
+                currentSlide--; // Geser ke Kiri (Slide sebelumnya)
+            }
+
+            // Posisikan ulang ke slide yang benar
+            setSliderPosition();
+            prevTranslate = currentTranslate;
+        }
+
+        // Penanganan jika ukuran jendela diubah
+        window.addEventListener('resize', setSliderPosition);
+        
+        // --- FUNGSI UTAMA: MEMBUKA GEMBOK DAN MEMULAI MUSIK ---
+
+        function bukaGembokDanInisialisasi() {
+            const lockScreen = document.getElementById('lockScreen');
+            const audioPlayer = document.getElementById('musikPlayer');
+            
+            // 1. Animasi pembuka gembok (CSS Transition)
+            lockScreen.classList.add('hidden');
+            
+            // 2. Inisialisasi Slider (memastikan posisi awal benar)
+            setSliderPosition();
+            
+            // 3. Memulai Musik
+            audioPlayer.currentTime = 5; // Atur ke 0:05 (5 detik)
+            audioPlayer.play().catch(e => {
+                console.error("Musik diblokir, silakan putar manual.");
+            });
+        }
+        
+        // Mulai dengan menyembunyikan navigasi
+        document.addEventListener('DOMContentLoaded', () => {
+            updateNavButtons();
+        });
+    </script>
+</body>
+</html>
+```
